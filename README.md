@@ -88,27 +88,6 @@ The bulletin auto-seeds from `src/content/bulletin-seed.ts` the first time it lo
 
 ---
 
-## ☁️ Deploy to Vercel (GitHub)
-
-1. Push this folder to a GitHub repository.
-2. Create a Postgres database — **Neon** (free), **Vercel Postgres**, or **Supabase** — copy the connection string.
-3. In Vercel → **New Project** → import the repo. Framework is auto-detected (Next.js).
-4. Add **Environment Variables**:
-   - `DATABASE_URL` = your Postgres connection string (append `?sslmode=require` for Neon/Supabase)
-   - `ADMIN_PASSWORD` = a strong password for `/admin`
-   - `NEXT_PUBLIC_SITE_URL` = `https://<your-project>.vercel.app` (used by the QR code)
-5. In Vercel → **Storage**, create a **Public Blob** store and connect it to this project. Vercel automatically adds `BLOB_READ_WRITE_TOKEN`; never commit that token to GitHub.
-6. Deploy. After the first deploy run the schema push once from your machine:
-   ```bash
-   DATABASE_URL="<prod connection string>" npx drizzle-kit push
-   ```
-   (or add `"postinstall": "drizzle-kit push"` if you prefer automatic pushes).
-7. Open `/admin/login`, sign in, choose files from your device, and start posting.
-
-> **Custom domain:** Vercel → Settings → Domains. Update `NEXT_PUBLIC_SITE_URL` afterwards so the grievance QR points to the new domain.
-
----
-
 ## 🔐 Security notes
 
 - Admin session = HMAC-signed, HttpOnly cookie (7 days). No third-party auth needed.
